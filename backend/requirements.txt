@@ -1,0 +1,31 @@
+# HawaWatch Pakistan - Python backend and data-science dependencies
+# Recommended interpreter: Python 3.12 (64-bit)
+# Install with: python -m pip install -r requirements.txt
+
+# Data analysis and visualisation
+numpy==2.6.0
+pandas==3.1.2
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# Machine learning and model persistence
+scikit-learn==1.10.0
+joblib==1.6.0
+
+# FastAPI backend
+fastapi==0.170.2
+pydantic==2.14.4
+uvicorn[standard]==0.58.0
+python-dotenv==1.2.5
+
+# HTTP requests and API testing / integrations
+requests==2.34.2
+httpx==0.29.0
+
+# Retrieval-Augmented Generation (RAG), Gemini and PDF processing
+langchain==1.7.1
+langchain-community==0.4.2
+langchain-text-splitters==1.2.0
+langchain-google-genai==4.6.1
+faiss-cpu==1.16.1
+pypdf==7.4.2
