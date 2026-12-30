@@ -227,6 +227,7 @@ def answer(question):
     if not passages:
         raise RagError("No passages found. Rebuild the index.")
     reply = generate(question, passages, key)
+    reply = validate_citations(reply, passages)
     sources = [{"id": p["id"], "filename": p["source"], "page": p["page"]}
                for p in passages]
     return {"answer": reply, "sources": sources}
