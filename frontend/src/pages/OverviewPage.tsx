@@ -45,9 +45,7 @@ export function OverviewPage() {
       />
 
       <NoticeBanner>
-        Summaries below are computed from historical daily observations across
-        each city&apos;s own available date range. They are not live station
-        readings.
+        Historical data through 30 November 2024. Summaries use each city's own available date range. These are not live station readings.
       </NoticeBanner>
 
       {loading && (
