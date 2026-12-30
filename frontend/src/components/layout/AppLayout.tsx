@@ -25,7 +25,15 @@ export function AppLayout({ children }: { children: ReactNode }) {
       // Ignore storage errors.
     }
   }, [collapsed]);
-
+  // 👇 paste it here
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
   return (
     <div className="flex min-h-screen w-full bg-[var(--background)] text-[var(--foreground)]">
       <Sidebar
