@@ -1,0 +1,157 @@
+{
+  "versions": {
+    "python": "3.13.0",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.6.0",
+    "pandas": "3.1.2",
+    "joblib": "1.6.0"
+  },
+  "feature_columns": [
+    "city",
+    "pm25_t",
+    "pm25_lag_1",
+    "pm25_lag_7",
+    "pm25_roll7_past",
+    "forecast_month",
+    "forecast_dayofweek",
+    "forecast_dayofyear",
+    "pm10",
+    "no2",
+    "so2",
+    "co",
+    "o3",
+    "temperature_2m",
+    "relative_humidity_2m",
+    "wind_speed_10m",
+    "surface_pressure",
+    "precipitation"
+  ],
+  "test_results": {
+    "rows": 873,
+    "mae": 20.851191585097027,
+    "rmse": 37.94074589709537,
+    "r2": 0.8049919214474058
+  },
+  "reference": [
+    {
+      "forecast_date": "2024-06-03",
+      "features": {
+        "city": "Islamabad",
+        "pm25_t": 28.447083333333335,
+        "pm25_lag_1": 19.83083333333333,
+        "pm25_lag_7": 21.944583333333338,
+        "pm25_roll7_past": 25.226547619047615,
+        "forecast_month": 6,
+        "forecast_dayofweek": 0,
+        "forecast_dayofyear": 155,
+        "pm10": 38.37666666666667,
+        "no2": 53.51166666666666,
+        "so2": 9.596250000000003,
+        "co": 1397.1720833333336,
+        "o3": 100.81333333333338,
+        "temperature_2m": 33.475,
+        "relative_humidity_2m": 26.125,
+        "wind_speed_10m": 5.370833333333334,
+        "surface_pressure": 945.1083333333335,
+        "precipitation": 0.0
+      },
+      "notebook_prediction": 43.14956794289378
+    },
+    {
+      "forecast_date": "2024-06-03",
+      "features": {
+        "city": "Karachi",
+        "pm25_t": 23.211249999999996,
+        "pm25_lag_1": 58.37708333333334,
+        "pm25_lag_7": 32.06333333333333,
+        "pm25_roll7_past": 43.84678571428572,
+        "forecast_month": 6,
+        "forecast_dayofweek": 0,
+        "forecast_dayofyear": 155,
+        "pm10": 93.88,
+        "no2": 7.516666666666667,
+        "so2": 2.04,
+        "co": 343.3820833333334,
+        "o3": 46.26916666666667,
+        "temperature_2m": 31.075,
+        "relative_humidity_2m": 74.45833333333333,
+        "wind_speed_10m": 3.2375,
+        "surface_pressure": 1002.8125000000001,
+        "precipitation": 0.0
+      },
+      "notebook_prediction": 28.915674417540075
+    },
+    {
+      "forecast_date": "2024-06-03",
+      "features": {
+        "city": "Lahore",
+        "pm25_t": 51.61833333333333,
+        "pm25_lag_1": 45.92291666666667,
+        "pm25_lag_7": 44.36750000000001,
+        "pm25_roll7_past": 50.99517857142858,
+        "forecast_month": 6,
+        "forecast_dayofweek": 0,
+        "forecast_dayofyear": 155,
+        "pm10": 94.19708333333334,
+        "no2": 66.18166666666666,
+        "so2": 17.333750000000002,
+        "co": 1700.3625000000002,
+        "o3": 83.78999999999999,
+        "temperature_2m": 35.5125,
+        "relative_humidity_2m": 22.125,
+        "wind_speed_10m": 10.075000000000001,
+        "surface_pressure": 976.6374999999999,
+        "precipitation": 0.0
+      },
+      "notebook_prediction": 62.062815327040724
+    },
+    {
+      "forecast_date": "2024-06-03",
+      "features": {
+        "city": "Peshawar",
+        "pm25_t": 25.82083333333334,
+        "pm25_lag_1": 13.025833333333333,
+        "pm25_lag_7": 5.693333333333332,
+        "pm25_roll7_past": 11.419761904761904,
+        "forecast_month": 6,
+        "forecast_dayofweek": 0,
+        "forecast_dayofyear": 155,
+        "pm10": 37.14833333333333,
+        "no2": 28.737916666666667,
+        "so2": 5.83875,
+        "co": 992.5970833333332,
+        "o3": 132.76958333333334,
+        "temperature_2m": 34.345833333333324,
+        "relative_humidity_2m": 26.375,
+        "wind_speed_10m": 6.399999999999999,
+        "surface_pressure": 963.5666666666667,
+        "precipitation": 0.0
+      },
+      "notebook_prediction": 38.61868166827884
+    },
+    {
+      "forecast_date": "2024-06-03",
+      "features": {
+        "city": "Quetta",
+        "pm25_t": 10.28,
+        "pm25_lag_1": 10.65,
+        "pm25_lag_7": 17.664583333333333,
+        "pm25_roll7_past": 12.485535714285714,
+        "forecast_month": 6,
+        "forecast_dayofweek": 0,
+        "forecast_dayofyear": 155,
+        "pm10": 36.66125,
+        "no2": 9.118333333333334,
+        "so2": 2.022916666666667,
+        "co": 313.69000000000005,
+        "o3": 110.02874999999996,
+        "temperature_2m": 27.45408395833333,
+        "relative_humidity_2m": 13.10988595,
+        "wind_speed_10m": 7.971962166666667,
+        "surface_pressure": 838.5672966666666,
+        "precipitation": 0.0
+      },
+      "notebook_prediction": 17.54343002002951
+    }
+  ]
+}
