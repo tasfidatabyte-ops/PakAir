@@ -1,4 +1,5 @@
-"""Assistant endpoint placeholder. RAG logic will live in a service."""
+"""PakAir document chat."""
+from app.rag.service import RagError, answer
 
 from typing import Annotated
 
@@ -17,7 +18,21 @@ class ChatRequest(BaseModel):
     ]
 
 
-@router.post("/chat", status_code=501, summary="Not yet implemented")
-def chat(request: ChatRequest) -> None:
-    """Validates input. No retrieval, search or LLM call happens."""
-    raise HTTPException(501, "The RAG assistant is not configured yet.")
+class Source(BaseModel):
+    id: int
+    filename: str
+    page: int | None
+
+
+class ChatResponse(BaseModel):
+    answer: str
+    sources: list[Source]
+
+
+@router.post("/chat", summary="Ask about indexed air-quality documents")
+def chat(request: ChatRequest) -> ChatResponse:
+    """Source IDs correspond to retrieved passages. PDF pages start at 1."""
+    try:
+        return ChatResponse(**answer(request.message))
+    except RagError as exc:
+        raise HTTPException(exc.status, str(exc)) from None

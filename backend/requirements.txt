@@ -22,10 +22,12 @@ python-dotenv==1.2.5
 requests==2.34.2
 httpx==0.29.0
 
-# Retrieval-Augmented Generation (RAG), Gemini and PDF processing
-langchain==1.7.1
-langchain-community==0.4.2
-langchain-text-splitters==1.2.0
-langchain-google-genai==4.6.1
-faiss-cpu==1.16.1
-pypdf==7.4.2
+# Document assistant
+langchain>=1,<2
+langchain-community>=0.4,<0.5
+langchain-text-splitters>=1,<2
+langchain-groq>=1,<2
+langchain-huggingface>=1,<2
+sentence-transformers>=5,<6
+faiss-cpu>=1.12,<2
+pypdf>=6,<8

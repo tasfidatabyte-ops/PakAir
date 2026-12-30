@@ -1,0 +1,1 @@
+"""PakAir document assistant."""
