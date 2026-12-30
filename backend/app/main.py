@@ -29,10 +29,9 @@ DEFAULT_CORS_ORIGINS = (
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
-    title="Hawa Watch API",
+    title="PakAir",
     description=(
-        "Air-quality analytics and next-day PM2.5 forecasting "
-        "for cities in Pakistan."
+        "Pakistan's Air Quality Intelligence Platform"
     ),
     version=APP_VERSION,
 )
@@ -73,7 +72,7 @@ for module in (forecast, analytics, assistant):
 @app.get("/", tags=["General"], summary="API status message")
 def root() -> RootResponse:
     return RootResponse(
-        message="Hawa Watch API is running.",
+        message="Pak Air API is running.",
         version=APP_VERSION,
         docs="/docs",
     )
