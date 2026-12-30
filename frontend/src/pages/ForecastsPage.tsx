@@ -83,14 +83,14 @@ export function ForecastsPage() {
           const results: CityForecastResult[] = prev.results.map((item) =>
             item.city === city
               ? {
-                  city,
-                  status: "error",
-                  error: {
-                    code:
-                      item.status === "error" ? item.error.code : 500,
-                    detail: msg,
-                  },
-                }
+                city,
+                status: "error",
+                error: {
+                  code:
+                    item.status === "error" ? item.error.code : 500,
+                  detail: msg,
+                },
+              }
               : item
           );
           const succeeded = results.filter((r) => r.status === "success").length;
@@ -129,12 +129,9 @@ export function ForecastsPage() {
       />
 
       <NoticeBanner>
-        Each card&apos;s badge (&ldquo;Live forecast&rdquo; or &ldquo;Historical
-        estimate&rdquo;) is set strictly by the backend&apos;s{" "}
-        <code className="rounded bg-black/5 px-1 py-0.5 text-[11px] font-semibold dark:bg-white/10">
-          is_live_forecast
-        </code>{" "}
-        flag, alongside the explicit forecast date and data-basis date.
+        Check each card&apos;s badge and forecast date. A &ldquo;Historical
+        estimate&rdquo; is based on past data and is not a forecast for
+        tomorrow.
       </NoticeBanner>
 
       {loading && (
