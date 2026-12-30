@@ -1,0 +1,23 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Generated RAG index
+backend/rag_index/
+
+# Temporary files
+*.log
+.DS_Store
+
+# Frontend dependencies
+node_modules/
+dist/
