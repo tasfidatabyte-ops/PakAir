@@ -184,9 +184,11 @@ def validate_citations(reply, passages):
     invalid_ids = []
 
     def check(match):
+        citation_text = match.group(1) or match.group(2)
+
         ids = [
             item.strip()
-            for item in match.group(1).split(",")
+            for item in citation_text.split(",")
         ]
 
         invalid = [item for item in ids if item not in allowed_ids]
