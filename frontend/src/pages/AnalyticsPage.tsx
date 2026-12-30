@@ -256,7 +256,7 @@ export function AnalyticsPage() {
             <>
               <CityBarChart
                 title={`Mean PM2.5 on Shared Dates (${comparison.data.unit})`}
-                description="Displayed in the exact order returned by the comparison API."
+                description="Average daily PM2.5 for each city over the same dates"
                 data={comparison.data.cities.map((c) => ({
                   city: c.city,
                   value: c.mean,
