@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f4f7fa;
+  --surface-subtle: #edf2f7;
+  --card: #ffffff;
+  --card-elevated: #f8fafc;
+  --foreground: #0b192b;
+  --muted-foreground: #526178;
+  --border: #d8e1eb;
+  --border-subtle: #e5ecf3;
+  --slate: #64748b;
+
+  --sidebar: #123d52;
+  --sidebar-hover: #184e68;
+  --sidebar-active: rgba(32, 191, 169, 0.16);
+  --sidebar-foreground: #f4f7fa;
+  --sidebar-muted: #b7ccd9;
+  --sidebar-border: rgba(255, 255, 255, 0.11);
+
+  --primary: #20bfa9;
+  --primary-hover: #1aa995;
+  --primary-foreground: #0b192b;
+
+  --accent-text: #0f766e;
+  --accent-soft: #e6f7f5;
+  --chart-1: #0f766e;
+  --chart-2: #2b6cb0;
+  --chart-grid: #e2e8f0;
+  --chart-axis: #526178;
+  --link: #2b6cb0;
+
+  --notice-bg: #fffbeb;
+  --notice-fg: #92400e;
+  --notice-border: #f6d58a;
+
+  --error-bg: #fef2f2;
+  --error-fg: #991b1b;
+  --error-border: #fecaca;
+
+  --live-bg: #e6f7f5;
+  --live-fg: #0f766e;
+  --live-border: #99dfd6;
+
+  --ring: #0f766e;
+}
+
+.dark {
+  --background: #0b192b;
+  --surface-subtle: #0f2136;
+  --card: #11263b;
+  --card-elevated: #152e47;
+  --foreground: #f4f7fa;
+  --muted-foreground: #9fb0c3;
+  --border: #213a54;
+  --border-subtle: #1b3148;
+  --slate: #64748b;
+
+  --sidebar: #123d52;
+  --sidebar-hover: #184e68;
+  --sidebar-active: rgba(32, 191, 169, 0.2);
+  --sidebar-foreground: #f4f7fa;
+  --sidebar-muted: #bdd2df;
+  --sidebar-border: rgba(255, 255, 255, 0.12);
+
+  --primary: #20bfa9;
+  --primary-hover: #2fd0ba;
+  --primary-foreground: #0b192b;
+
+  --accent-text: #20bfa9;
+  --accent-soft: rgba(32, 191, 169, 0.14);
+  --chart-1: #20bfa9;
+  --chart-2: #6aa8ea;
+  --chart-grid: #1e354d;
+  --chart-axis: #9fb0c3;
+  --link: #6aa8ea;
+
+  --notice-bg: #2a2110;
+  --notice-fg: #fcd34d;
+  --notice-border: #66501d;
+
+  --error-bg: #2d1417;
+  --error-fg: #fca5a5;
+  --error-border: #6b2931;
+
+  --live-bg: rgba(32, 191, 169, 0.16);
+  --live-fg: #4fd8c4;
+  --live-border: rgba(32, 191, 169, 0.35);
+
+  --ring: #20bfa9;
+}
+
+@layer base {
+  html {
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, sans-serif;
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system,
+      BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars for tables and overflow containers */
+.scroll-container::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scroll-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 9999px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb:hover {
+  background-color: var(--slate);
+}
