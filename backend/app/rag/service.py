@@ -177,7 +177,9 @@ def validate_citations(reply, passages):
 
     allowed_ids = {str(p["id"]) for p in passages}
 
-    citation_pattern = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
+    citation_pattern = re.compile(
+    r"(?:\[(\d+(?:\s*,\s*\d+)*)\]|【(\d+(?:\s*,\s*\d+)*)】)"
+    )
 
     invalid_ids = []
 
