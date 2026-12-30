@@ -30,7 +30,7 @@ FEATURE_COLUMNS = [
     "precipitation",
 ]
 ROLLING_WINDOW_DAYS = 7
-ROLLING_MIN_PERIODS = 5
+ROLLING_MIN_PERIODS = 7
 
 
 class FeatureError(Exception):

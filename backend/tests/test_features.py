@@ -111,11 +111,8 @@ def test_calendar_features_cross_new_year(use_data):
             row.forecast_dayofyear) == (1, 0, 1)
 
 
-def test_rolling_allows_two_gaps_not_three(use_data):
+def test_rolling_rejects_incomplete_seven_day_window(use_data):
     use_data(without(13, 14))
-    row = fs.prepare_forecast_features("Lahore").iloc[0]
-    assert row.pm25_roll7_past == pytest.approx(10 + (15+16+17+18+12) / 5)
-    use_data(without(13, 14, 15))
     with pytest.raises(fs.InsufficientHistoryError):
         fs.prepare_forecast_features("Lahore")
 
@@ -137,7 +134,7 @@ def test_matches_notebook_logic_with_gaps(use_data):
         "pm25_t": grid,
         "pm25_lag_1": grid.shift(1),
         "pm25_lag_7": grid.shift(7),
-        "pm25_roll7_past": grid.shift(1).rolling(7, min_periods=5).mean(),
+        "pm25_roll7_past": grid.shift(1).rolling(7, min_periods=7).mean(),
     })
     for issue_date in history.index:
         want = expected.loc[issue_date]
