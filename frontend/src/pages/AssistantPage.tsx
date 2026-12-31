@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+﻿import { useState, type ReactNode } from "react";
 import { BookOpen, MessagesSquare } from "lucide-react";
 import { Composer } from "../components/assistant/Composer";
 import { ConversationSidebar } from "../components/assistant/ConversationSidebar";
@@ -24,7 +24,7 @@ export function AssistantPage() {
   const loading = !!active && pending.includes(active.id);
   const answers = active?.messages.filter((m) => m.sources?.length) ?? [];
   const shown = answers.find((m) => m.id === selected?.id) ?? answers.at(-1);
-  const panel = shown && <SourcesPanel message={shown} highlight={shown.id === selected?.id ? selected.cite : undefined} />;
+  const panel = shown && <SourcesPanel message={shown} highlight={shown.id === selected?.id ? selected?.cite : undefined} />;
   const showSources = (id: string, cite?: number) => {
     setSelected({ id, cite });
     if (window.matchMedia("(max-width: 1279px)").matches) setDrawer("sources");
@@ -62,3 +62,4 @@ export function AssistantPage() {
     </div>
   );
 }
+
