@@ -1,0 +1,11 @@
+﻿.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+rag_index/
+rag_docs/*
+!rag_docs/README.md
