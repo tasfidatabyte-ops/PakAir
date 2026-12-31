@@ -5,6 +5,7 @@ import { OverviewPage } from "./pages/OverviewPage";
 import { AirQualityPage } from "./pages/AirQualityPage";
 import { AnalyticsPage } from "./pages/AnalyticsPage";
 import { ForecastsPage } from "./pages/ForecastsPage";
+import { AssistantPage } from "./pages/AssistantPage";
 
 export function App() {
   return (
@@ -16,6 +17,7 @@ export function App() {
             <Route path="/air-quality" element={<AirQualityPage />} />
             <Route path="/analytics" element={<AnalyticsPage />} />
             <Route path="/forecasts" element={<ForecastsPage />} />
+            <Route path="/assistant" element={<AssistantPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </AppLayout>

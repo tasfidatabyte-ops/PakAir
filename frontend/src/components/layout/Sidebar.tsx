@@ -4,6 +4,7 @@ import {
   LayoutDashboard,
   PanelLeftClose,
   PanelLeftOpen,
+  Sparkles,
   TrendingUp,
   Wind,
   X,
@@ -24,6 +25,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Air Quality", to: "/air-quality", icon: Wind },
   { label: "Analytics", to: "/analytics", icon: ChartColumn },
   { label: "Forecasts", to: "/forecasts", icon: TrendingUp },
+  { label: "PakAir Insight", to: "/assistant", icon: Sparkles },
 ];
 
 interface SidebarProps {

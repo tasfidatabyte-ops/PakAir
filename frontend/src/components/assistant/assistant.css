@@ -1,0 +1,9 @@
+.insight-md { font-size: 0.875rem; line-height: 1.65; overflow-wrap: anywhere; }
+.insight-md > * + * { margin-top: 0.75rem; }
+.insight-md :is(h1, h2, h3, h4) { font-weight: 700; font-size: 1rem; }
+.insight-md ul { list-style: disc; padding-left: 1.25rem; }
+.insight-md ol { list-style: decimal; padding-left: 1.25rem; }
+.insight-md a { color: var(--link); text-decoration: underline; }
+.insight-md table { width: 100%; border-collapse: collapse; }
+.insight-md :is(th, td) { border: 1px solid var(--border); padding: 0.35rem 0.6rem; text-align: left; overflow-wrap: normal; }
+.insight-md pre { overflow-x: auto; background: var(--surface-subtle); padding: 0.75rem; border-radius: 0.5rem; }
