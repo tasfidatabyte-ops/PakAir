@@ -21,3 +21,17 @@ backend/rag_index/
 # Frontend dependencies
 node_modules/
 dist/
+# Python cache directories
+**/__pycache__/
+
+# Python compiled files
+*.pyc
+*.pyo
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Accidental temporary file
+Select-Object
