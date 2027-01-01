@@ -1,7 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CalendarRange, Hash, RefreshCw } from "lucide-react";
-import { getCompare, getOverview, getStatistics } from "../services/analytics";
+import {
+  getCompare,
+  getHistory,
+  getOverview,
+  getStatistics,
+} from "../services/analytics";
 import { useApi } from "../hooks/useApi";
 import {
   formatCount,
@@ -16,6 +21,7 @@ import { LoadingState } from "../components/common/LoadingState";
 import { ErrorState } from "../components/common/ErrorState";
 import { EmptyState } from "../components/common/EmptyState";
 import { CityBarChart } from "../components/charts/CityBarChart";
+import { CorrelationHeatmap } from "../components/charts/CorrelationHeatmap";
 import { StatisticsTable } from "../components/tables/StatisticsTable";
 import { Card } from "../components/ui/card";
 import { Skeleton } from "../components/ui/skeleton";
@@ -25,13 +31,18 @@ export function AnalyticsPage() {
   const overview = useApi((signal) => getOverview(signal), []);
   const comparison = useApi((signal) => getCompare(signal), []);
 
+
   const cityList = useMemo(
     () => overview.data?.cities.map((c) => c.city) ?? [],
     [overview.data]
   );
 
   const [selectedCity, setSelectedCity] = useState<string>("");
-
+  const history = useApi(
+    (signal) => getHistory(selectedCity, undefined, undefined, signal),
+    [selectedCity],
+    Boolean(selectedCity)
+  );
   useEffect(() => {
     if (cityList.length === 0) return;
     if (selectedCity && cityList.includes(selectedCity)) return;
@@ -60,15 +71,15 @@ export function AnalyticsPage() {
               overview.refetch();
               if (selectedCity) stats.refetch();
               comparison.refetch();
+              history.refetch();
             }}
             disabled={overview.loading || stats.loading || comparison.loading}
           >
             <RefreshCw
-              className={`h-3.5 w-3.5 ${
-                overview.loading || stats.loading || comparison.loading
-                  ? "animate-spin"
-                  : ""
-              }`}
+              className={`h-3.5 w-3.5 ${overview.loading || stats.loading || comparison.loading
+                ? "animate-spin"
+                : ""
+                }`}
               aria-hidden="true"
             />
             Refresh
@@ -270,6 +281,51 @@ export function AnalyticsPage() {
                 unit={comparison.data.unit}
               />
             </>
+          )}
+      </section>
+      <section
+        aria-labelledby="section-correlation"
+        className="space-y-4 border-t border-[var(--border-subtle)] pt-8"
+      >
+        <div>
+          <h2
+            id="section-correlation"
+            className="font-heading text-xl font-bold tracking-tight text-[var(--foreground)]"
+          >
+            Environmental relationships
+          </h2>
+
+          <p className="mt-1 text-sm text-[var(--muted-foreground)]">
+            Explore how air pollutants and weather conditions relate to one another
+            in the selected city.
+          </p>
+        </div>
+
+        {history.loading && <LoadingState variant="chart" />}
+
+        {!history.loading && history.error && (
+          <ErrorState
+            title="Could not load environmental data"
+            message={history.error}
+            onRetry={history.refetch}
+          />
+        )}
+
+        {!history.loading &&
+          !history.error &&
+          history.data &&
+          history.data.records.length === 0 && (
+            <EmptyState
+              title="No historical records available"
+              description={`There are no historical environmental observations available for ${selectedCity}.`}
+            />
+          )}
+
+        {!history.loading &&
+          !history.error &&
+          history.data &&
+          history.data.records.length > 0 && (
+            <CorrelationHeatmap records={history.data.records} />
           )}
       </section>
 
