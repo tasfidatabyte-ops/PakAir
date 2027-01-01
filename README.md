@@ -2,8 +2,7 @@
 
 > An academic air-quality analytics and forecasting application for five major cities in Pakistan, combining historical PM2.5 analysis, a Random Forest prediction pipeline, and a document-grounded AI assistant.
 
-<!-- Add the deployed application URL here after production deployment. -->
-<!-- Add screenshots from the deployed application in the Screenshots section. -->
+<!-- Production deployment links are listed in the Project links section below. -->
 
 [![Frontend](https://img.shields.io/badge/Frontend-React%20%2B%20TypeScript-149eca)](#frontend)
 [![Backend](https://img.shields.io/badge/Backend-FastAPI-009688)](#backend-api)
@@ -59,9 +58,10 @@ PakAir is an **academic and analytical prototype**. It is not an official govern
 | Resource | Link |
 |---|---|
 | GitHub repository | https://github.com/tasfidatabyte-ops/PakAir |
-| Live application | To be added after deployment |
-| Backend API | To be added after deployment |
-| API documentation | To be added after deployment |
+| Live application (Vercel) | https://pak-air.vercel.app/ |
+| Backend API (Railway) | https://pakair-production.up.railway.app/ |
+| Backend health check | https://pakair-production.up.railway.app/health |
+| Interactive API documentation | https://pakair-production.up.railway.app/docs |
 
 ---
 
@@ -830,7 +830,7 @@ The intended hosting arrangement is:
 - **Backend:** Railway using `backend/Dockerfile`.
 - **Source control:** GitHub.
 
-Actual production URLs should be added to the Project links table at the top after deployment.
+The deployed production URLs are listed in the Project links table at the top of this README.
 
 ### 19.1 Backend on Railway
 
@@ -868,7 +868,7 @@ After both services are deployed:
 - Verify analytics and shared-date comparison.
 - Send an assistant question and inspect its citations.
 - Confirm that no private keys or environment files are present in browser assets or public repository files.
-- Add the actual frontend and backend URLs to this README.
+- Keep the frontend, backend, health-check and API-documentation URLs in the Project links table up to date.
 
 Do not advertise the app as live forecasting until a current, validated data-ingestion and forecast-input pipeline is implemented and tested.
 
@@ -1008,7 +1008,7 @@ PakAir brings together work in data preparation, feature engineering, time-serie
 
 The repository includes Jupyter notebooks documenting the data and machine-learning workflow, a FastAPI backend, a React frontend, model artifacts, test suites and deployment configuration.
 
-**Current project status:** local Docker services, backend API flows and frontend integration have been tested. Public production deployment and the final public repository release remain separate release steps.
+**Current project status:** the React frontend is deployed on Vercel and the FastAPI backend is deployed on Railway. The backend `/health` endpoint has returned `{"status":"ok"}`. Complete end-to-end production checks of all frontend features, API routes, CORS behaviour and the AI assistant should be performed before treating the deployment as fully verified. The public repository release remains a separate release step.
 
 ---
 
